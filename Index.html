@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guías con Amadeo y cedron</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            list-style: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #E1E2E6;
+            color: #323337;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header {
+            background: linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)), #000000;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 90px 20px 60px;
+        }
+
+        .menu {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 25px;
+            z-index: 20;
+        }
+
+        .logo {
+            color: #FFFDFC;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .navbar ul {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar ul li a {
+            font-size: 15px;
+            padding: 12px 18px;
+            color: #FFFDFC;
+            display: block;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+
+        .navbar ul li a:hover {
+            color: #CE967B;
+        }
+
+        #menu,
+        .menu label {
+            display: none;
+            cursor: pointer;
+        }
+
+        .menu-icono {
+            font-size: 28px;
+            color: #FFFDFC;
+            line-height: 1;
+        }
+
+        .header-content {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .header-content h1 {
+            font-size: 56px;
+            line-height: 66px;
+            color: #F9FAFC;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            font-weight: 800;
+        }
+
+        .header-content p {
+            font-size: 16px;
+            color: #C5C5C5;
+            max-width: 720px;
+            margin: 0 auto 30px;
+            line-height: 1.65;
+        }
+
+        .btn-1 {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: #CE967B;
+            color: #F9FAFC;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-1:hover {
+            background-color: #ebad8d;
+        }
+
+        .btn-1:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secundario {
+            background-color: #323337;
+            color: #F9FAFC;
+        }
+
+        .btn-secundario:hover {
+            background-color: #484a50;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .sistemas {
+            padding: 80px 20px;
+        }
+
+        .sistemas-content {
+            text-align: center;
+        }
+
+        .sistemas-content h2 {
+            font-size: 44px;
+            color: #323337;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .txt-p {
+            font-size: 16px;
+            color: #414247;
+            margin-bottom: 42px;
+        }
+
+        .sistemas-group {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .sistema-card {
+            background-color: #F9FAFC;
+            padding: 38px 30px;
+            border-radius: 15px;
+            flex: 1 1 360px;
+            max-width: 520px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .sistema-card h3 {
+            font-size: 25px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            color: #323337;
+        }
+
+        .sistema-card p {
+            font-size: 15px;
+            color: #414247;
+            line-height: 1.65;
+            margin-bottom: 24px;
+        }
+
+        .guia-vista {
+            display: none;
+            padding: 50px 20px 80px;
+        }
+
+        .guia-vista.activa {
+            display: block;
+        }
+
+        .manual {
+            background-color: #F9FAFC;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .volver {
+            display: inline-block;
+            margin-bottom: 22px;
+            color: #323337;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .volver:hover {
+            color: #CE967B;
+        }
+
+        .manual h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #323337;
+            font-weight: 800;
+        }
+
+        .intro {
+            color: #414247;
+            margin-bottom: 24px;
+            line-height: 1.65;
+            font-size: 15px;
+        }
+
+        .paso {
+            border-top: 1px solid #E1E2E6;
+            padding: 20px 0;
+        }
+
+        .paso h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+            color: #323337;
+        }
+
+        .paso p {
+            color: #414247;
+            line-height: 1.65;
+            font-size: 15px;
+        }
+
+        .subpaso {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #414247;
+            background-color: #E1E2E6;
+            padding: 5px 12px;
+            border-radius: 5px;
+        }
+
+        .pie-guia {
+            border-top: 1px solid #E1E2E6;
+            padding-top: 22px;
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #414247;
+        }
+
+        .footer {
+            padding: 45px 20px;
+            background-color: #000000;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .link h3 {
+            color: #F9FAFC;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .link a {
+            color: #C5C5C5;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .link a:hover {
+            color: #CE967B;
+        }
+
+        @media (max-width: 991px) {
+            .menu label {
+                display: initial;
+            }
+
+            .navbar {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: #323337;
+                display: none;
+            }
+
+            .navbar ul {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .navbar ul li {
+                width: 100%;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .navbar ul li a {
+                padding: 15px 25px;
+            }
+
+            #menu:checked ~ .navbar {
+                display: block;
+            }
+
+            .header-content h1 {
+                font-size: 36px;
+                line-height: 44px;
+            }
+
+            .sistemas-content h2 {
+                font-size: 34px;
+            }
+
+            .manual {
+                padding: 25px 20px;
+            }
+
+            .manual h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="inicio">
+        <div class="menu container">
+            <a href="#inicio" class="logo" onclick="mostrarInicio(event)">Guías con Amadeo y cedron</a>
+            <input type="checkbox" id="menu">
+            <label for="menu" aria-label="Abrir menú"><span class="menu-icono">&#9776;</span></label>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#inicio" onclick="mostrarInicio(event)">Inicio</a></li>
+                    <li><a href="#guia-windows" onclick="abrirGuia(event, 'windows')">Windows</a></li>
+                    <li><a href="#guia-linux" onclick="abrirGuia(event, 'linux')">Linux</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="header-content container">
+            <h1>Instalacion de Sistemas</h1>
+            <p>Elegi el sistema operativo que queres instalar y segui la guia paso a paso.</p>
+            <a href="#sistemas" class="btn-1" onclick="irASistemas(event)">Ver Guias</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="sistemas" id="sistemas">
+            <div class="sistemas-content container">
+                <h2>Sistemas Operativos</h2>
+                <p class="txt-p">Hace clic en cada opcion para abrir su guia completa.</p>
+                <div class="sistemas-group">
+                    <article class="sistema-card">
+                        <h3>Instalar Windows</h3>
+                        <p>El sistema operativo mas popular del mundo. Ideal para videojuegos, aplicaciones de oficina habituales y maxima compatibilidad de hardware.</p>
+                        <a href="#guia-windows" class="btn-1" onclick="abrirGuia(event, 'windows')">Abrir guia Windows</a>
+                    </article>
+                    <article class="sistema-card">
+                        <h3>Instalar Linux</h3>
+                        <p>Un sistema operativo libre, seguro, rapido y muy estable. Perfecto para revivir computadoras antiguas y aprender entornos avanzados.</p>
+                        <a href="#guia-linux" class="btn-1" onclick="abrirGuia(event, 'linux')">Abrir guia Linux</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="guia-vista" id="guia-windows">
+            <div class="manual container">
+                <button type="button" class="volver" onclick="volverAlMenu()">&#8592; Volver al menu principal</button>
+                <h2>Manual Completo: Cómo Instalar Windows paso a paso</h2>
+                <p class="intro">Sigue esta guía detallada si nunca antes has instalado un sistema operativo. Solo necesitarás un pendrive USB de al menos 8GB y otra computadora con acceso a internet.</p>
+
+                <div class="paso">
+                    <h3>1 Crear el USB Booteable</h3>
+                    <p>Descarga la herramienta oficial de Microsoft llamada Media Creation Tool desde su sitio web oficial. Conecta tu memoria USB a la PC y abre el programa descargado. Sigue las instrucciones en pantalla para volcar el instalador de Windows en el pendrive.</p>
+                </div>
+
+                <div class="paso">
+                    <h3>2 Configurar la BIOS / UEFI para arrancar desde el USB</h3>
+                    <p>Apaga tu computadora, inserta el USB creado y enciéndela presionando repetidamente la tecla de acceso a la BIOS (puede ser F2, F12, DEL o ESC según tu placa madre). Una vez dentro, busca la pestaña "Boot" o "Arranque" y coloca tu memoria USB en la primera posición de prioridad. Guarda los cambios presionando F10.</p>
+                    <span class="subpaso">Paso 2: Configuración de Prioridad en la BIOS</span>
+                </div>
+
+                <div class="paso">
+                    <h3>3 Pantalla de Configuración Inicial</h3>
+                    <p>Al reiniciar, aparecerá el logotipo de Windows y luego una ventana para seleccionar tu idioma, formato de hora y teclado. Elige los ajustes correspondientes a tu país y haz clic en "Siguiente". Luego presiona el botón grande que dice "Instalar ahora".</p>
+                    <span class="subpaso">Paso 3: Seleccion de Idioma y Boton Instalar</span>
+                </div>
+
+                <div class="paso">
+                    <h3>4 Selección de Partición y Finalización</h3>
+                    <p>Selecciona la unidad de disco duro donde deseas instalar Windows. Si el disco es nuevo, selecciónalo y haz clic en "Nuevo" y luego en "Siguiente". El equipo se copiará los archivos automáticamente, se reiniciará un par de veces y te pedirá crear tu nombre de usuario y contraseña final. ¡Listo!</p>
+                    <span class="subpaso">Paso 4: Seleccion de Particiones y Fin de Instalacion</span>
+                </div>
+
+                <div class="pie-guia">
+                    <span>Guías con Amadeo y cedron · Guía de Windows</span>
+                    <button type="button" class="btn-1 btn-secundario" onclick="volverAlMenu()">Regresar al Menu Principal</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="guia-vista" id="guia-linux">
+            <div class="manual container">
+                <button type="button" class="volver" onclick="volverAlMenu()">&#8592; Volver al menu principal</button>
+                <h2>Manual Completo: Cómo Instalar Linux (Ubuntu / Mint) paso a paso</h2>
+                <p class="intro">Instalar Linux es hoy en día muy sencillo y amigable. Te guiaremos en el proceso utilizando una distribución amigable para usuarios que vienen de Windows.</p>
+
+                <div class="paso">
+                    <h3>1 Descargar la ISO y crear el USB con Rufus o Ventoy</h3>
+                    <p>Descarga el archivo instalador (llamado imagen ISO) de tu distribución favorita, por ejemplo Linux Mint o Ubuntu, desde su sitio oficial. Luego utiliza un programa gratuito como Rufus en Windows para grabar dicha ISO en un pendrive USB vacío.</p>
+                </div>
+
+                <div class="paso">
+                    <h3>2 Iniciar desde el USB y probar el modo Live</h3>
+                    <p>Conecta el USB a tu computadora apagada y enciéndela presionando la tecla del menú de arranque (Boot Menu), por lo general F12 o F10. Selecciona tu memoria USB en el menú. Verás aparecer el cargador de Linux y podrás entrar al modo "Probar sin instalar".</p>
+                    <span class="subpaso">Paso 2: Menu de Arranque y Modo Live Linux</span>
+                </div>
+
+                <div class="paso">
+                    <h3>3 Lanzar el Instalador y elegir distribución de teclado</h3>
+                    <p>Una vez en el escritorio, haz doble clic en el icono "Instalar Linux" (o "Install Ubuntu/Mint"). El asistente te pedirá confirmar tu idioma y la distribución de tu teclado (por ejemplo, Español Latinoamericano). También te ofrecerá conectarte a Wi-Fi e instalar códecs multimedia.</p>
+                    <span class="subpaso">Paso 3: Asistente de Instalacion y Teclado</span>
+                </div>
+
+                <div class="paso">
+                    <h3>4 Particionado y Creación de Cuenta de Usuario</h3>
+                    <p>Selecciona la opción recomendada para principiantes (ej: "Borrar disco e instalar Linux"). A continuación, introduce tu nombre, nombre de equipo y una contraseña segura. El instalador copiará los archivos, te pedirá reiniciar al terminar y retirar el USB. ¡Disfruta de tu nuevo sistema operativo libre!</p>
+                    <span class="subpaso">Paso 4: Particionado y Creacion de Cuenta de Usuario</span>
+                </div>
+
+                <div class="pie-guia">
+                    <span>Guías con Amadeo y cedron · Guía de Linux</span>
+                    <button type="button" class="btn-1 btn-secundario" onclick="volverAlMenu()">Regresar al Menu Principal</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="link">
+                <h3>Guías con Amadeo y cedron</h3>
+                <a href="#inicio" onclick="mostrarInicio(event)">Inicio</a>
+                <a href="#guia-windows" onclick="abrirGuia(event, 'windows')">Guía Windows</a>
+                <a href="#guia-linux" onclick="abrirGuia(event, 'linux')">Guía Linux</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function cerrarMenuMovil() {
+            const check = document.getElementById('menu');
+            if (check) {
+                check.checked = false;
+            }
+        }
+
+        function abrirGuia(event, tipo) {
+            if (event) event.preventDefault();
+            cerrarMenuMovil();
+
+            const winSec = document.getElementById('guia-windows');
+            const linSec = document.getElementById('guia-linux');
+
+            winSec.classList.remove('activa');
+            linSec.classList.remove('activa');
+
+            const objetivo = tipo === 'linux' ? linSec : winSec;
+            objetivo.classList.add('activa');
+            objetivo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function volverAlMenu() {
+            cerrarMenuMovil();
+            document.getElementById('guia-windows').classList.remove('activa');
+            document.getElementById('guia-linux').classList.remove('activa');
+            document.getElementById('sistemas').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function irASistemas(event) {
+            if (event) event.preventDefault();
+            cerrarMenuMovil();
+            document.getElementById('sistemas').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function mostrarInicio(event) {
+            if (event) event.preventDefault();
+            cerrarMenuMovil();
+            document.getElementById('guia-windows').classList.remove('activa');
+            document.getElementById('guia-linux').classList.remove('activa');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
